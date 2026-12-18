@@ -220,7 +220,25 @@
         </div>
       </div>
     </div>
+
+    <!-- 6. Manage Subjects Section -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h3 class="text-base font-bold text-amber-300 mb-3">📚 Add Subject Card</h3>
+        <form id="subject-admin-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="subj-icon" type="text" placeholder="Emoji Icon (e.g., 📐)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="subj-title" type="text" required placeholder="Subject Name (e.g., Mathematics)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="subj-level" type="text" required placeholder="Classes (e.g., Classes 6 – 12)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          </div>
+          <textarea id="subj-desc" rows="2" required placeholder="Short description of what you cover..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"></textarea>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            + Publish Subject Card
+          </button>
+        </form>
+      </div>
   </section>
+
+  
 
   <!-- Hero Section -->
   <section id="top" class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-sky-900 text-white">
@@ -296,6 +314,18 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Subjects Section -->
+  <section id="subjects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-600">What I Teach</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1">Subjects &amp; Focus Areas</h2>
+      <p class="text-sm text-slate-600 mt-2">
+        Strong conceptual clarity across school boards (CBSE, ICSE &amp; UP Board) and competitive exam foundations.
+      </p>
+    </div>
+    <div id="public-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </section>
 
   <!-- Published Rate Cards Section -->
@@ -1136,6 +1166,68 @@
       renderReviews();
       showToast('Thank You!', `Your ${review.rating}-star rating has been added.`);
     });
+
+
+    const SUBJECTS_KEY = 'ayush_tuition_subjects_v1';
+    const DEFAULT_SUBJECTS = [
+      { id: 'sb1', icon: '📐', title: 'Mathematics', level: 'Classes 6 – 12', desc: 'Algebra, Geometry, Trigonometry, Mensuration & Calculus with step-by-step logic and weekly practice tests.' },
+      { id: 'sb2', icon: '🔬', title: 'Science', level: 'Classes 6 – 10', desc: 'Physics, Chemistry & Biology fundamentals taught with clear real-world examples for board excellence.' },
+      { id: 'sb3', icon: '💻', title: 'Computer Science', level: 'Python / C++ / Java', desc: 'Coding fundamentals, logic building, SQL & board practical prep for ICSE, CBSE & beginners.' },
+      { id: 'sb4', icon: '📊', title: 'Quantitative Aptitude', level: 'Competitive Exams', desc: 'Arithmetic, Percentage, Profit & Loss, Ratio, SI/CI & DI foundations for Banking and SSC aspirants.' }
+    ];
+
+    function getSubjects() {
+      try {
+        const stored = localStorage.getItem(SUBJECTS_KEY);
+        return stored ? JSON.parse(stored) : DEFAULT_SUBJECTS;
+      } catch (e) { return DEFAULT_SUBJECTS; }
+    }
+
+    function deleteSubject(id) {
+      if (!isAdmin) return;
+      const updated = getSubjects().filter(s => s.id !== id);
+      localStorage.setItem(SUBJECTS_KEY, JSON.stringify(updated));
+      renderSubjects();
+      showToast('Subject Removed', 'The subject card has been deleted.');
+    }
+
+    function renderSubjects() {
+      const subjects = getSubjects();
+      const grid = document.getElementById('public-subjects-grid');
+      if (!grid) return;
+      grid.innerHTML = subjects.map(s => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-xl flex items-center justify-center shrink-0">${s.icon || '📘'}</div>
+              ${isAdmin ? `<button onclick="deleteSubject('${s.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+            </div>
+            <h3 class="text-lg font-extrabold text-brand-900">${s.title}</h3>
+            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${s.level}</span>
+            <p class="text-xs text-slate-600 mt-3 leading-relaxed">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('subject-admin-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const subjects = getSubjects();
+      subjects.push({
+        id: 'sb_' + Date.now(),
+        icon: document.getElementById('subj-icon').value.trim() || '📘',
+        title: document.getElementById('subj-title').value.trim(),
+        level: document.getElementById('subj-level').value.trim(),
+        desc: document.getElementById('subj-desc').value.trim()
+      });
+      localStorage.setItem(SUBJECTS_KEY, JSON.stringify(subjects));
+      this.reset();
+      renderSubjects();
+      showToast('Subject Added!', 'Your new subject card is now live.');
+    });
+
+    renderSubjects();
 
     // Initial render
     renderHeroContent();
