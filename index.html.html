@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayush Chaudhary | Home &amp; Online Tuition Mentor — Lucknow</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              900: '#0f2942',
+              800: '#163a5f',
+              700: '#1e4d7b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-5 py-4 shadow-2xl border border-emerald-500/40 flex items-start gap-3">
+    <span class="text-emerald-400 text-lg leading-none mt-0.5">✓</span>
+    <div>
+      <p id="toast-title" class="text-sm font-bold">Inquiry Submitted!</p>
+      <p id="toast-msg" class="text-xs text-slate-300 mt-0.5">Your tuition offer has been saved locally and is ready to send via WhatsApp or Email.</p>
+    </div>
+  </div>
+
+  <!-- Entry Role Selection & Admin Login Popup -->
+  <div id="role-modal" class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-br from-brand-900 to-sky-900 text-white px-6 py-6 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-lg flex items-center justify-center mx-auto mb-3 shadow-md">AC</div>
+        <h2 class="text-xl font-extrabold">Welcome to Ayush's Portfolio</h2>
+        <p class="text-xs text-slate-200 mt-1">Please select how you would like to continue</p>
+      </div>
+
+      <!-- Step 1: Role Choice -->
+      <div id="role-step-select" class="p-6 space-y-3">
+        <button type="button" onclick="enterAsUser()" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>👨‍👩‍👧</span> Continue as Normal User (Parent / Student)
+        </button>
+        <button type="button" onclick="showAdminLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <span>🔐</span> Login as Admin (Ayush)
+        </button>
+      </div>
+
+      <!-- Step 2: Admin Credentials -->
+      <form id="admin-login-form" class="hidden p-6 space-y-4">
+        <div>
+          <label for="admin-username" class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+          <input id="admin-username" type="text" required placeholder="Enter admin username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+        </div>
+        <div>
+          <label for="admin-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="admin-password" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">Invalid username or password. Please try again.</p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" onclick="backToRoleSelect()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+            ← Back
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-900 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition">
+            Login
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#subjects" class="hover:text-brand-900 transition">Subjects</a>
+        <a href="#rates" class="hover:text-brand-900 transition">Rate Cards</a>
+        <a href="#schedule" class="hover:text-brand-900 transition">Availability</a>
+        <a href="#offer" class="hover:text-brand-900 transition">Send Offer</a>
+        <a href="#ratings" class="hover:text-brand-900 transition">Ratings</a>
+        <a href="#socials" class="hover:text-brand-900 transition">Socials</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="admin-mode-badge" class="hidden px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold">
+          Admin Mode
+        </span>
+        <button id="admin-switch-btn" onclick="openRoleModal()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          Admin
+        </button>
+        <a href="#offer" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition">
+          Book a Tuition
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Control Panel (Visible ONLY After Admin Login) -->
+  <section id="admin-panel" class="hidden bg-slate-900 text-white border-b-4 border-amber-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Protected Workspace</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Admin Dashboard — Ayush Chaudhary</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Manage parent tuition offers, publish live rate cards, update your social links, and moderate student ratings.</p>
+        </div>
+        <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
+          Logout Admin
+        </button>
+      </div>
+
+      <!-- 1. Parent Tuition Offers Inbox -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-amber-300">📩 Received Parent Tuition Offers</h3>
+          <span id="admin-offers-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200">0 Offers</span>
+        </div>
+        <div id="admin-offers-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 2. Create & Publish Rate Cards -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-emerald-300 mb-3">💳 Create &amp; Publish Rate Card</h3>
+          <form id="rate-card-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="rc-class" type="text" required placeholder="Class / Program (e.g., Class 9–10)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+              <input id="rc-fee" type="text" required placeholder="Fee (e.g., ₹4,000 / month)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            </div>
+            <input id="rc-subjects" type="text" required placeholder="Subjects (e.g., Maths, Science &amp; Python)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="rc-mode" type="text" placeholder="Details (e.g., 5 days/week • Home or Online)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+              + Publish Rate Card Live
+            </button>
+          </form>
+        </div>
+
+        <!-- 3. Edit Social Media Links & Profile Photo -->
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-sky-300 mb-3">🌐 Edit Social Media &amp; Profile Photo</h3>
+          <form id="social-admin-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="soc-whatsapp" type="text" placeholder="WhatsApp Number (e.g., 919876543210)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+              <input id="soc-instagram" type="url" placeholder="Instagram URL" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+              <input id="soc-youtube" type="url" placeholder="YouTube Channel URL" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+              <input id="soc-linkedin" type="url" placeholder="LinkedIn Profile URL" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            </div>
+            <input id="soc-telegram" type="url" placeholder="Telegram URL" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            <input id="soc-photo" type="text" placeholder="Profile Photo Filename or URL (default: ayush-photo.png)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            <input id="soc-sheet-url" type="url" placeholder="Google Apps Script Web App URL (https://script.google.com/...)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+              Save Social Links, Photo &amp; Sheet URL
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 4. Edit Hero, About & Quick Highlights -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+        <h3 class="text-base font-bold text-amber-300 mb-3">✏️ Edit Hero Section, Bio &amp; Location</h3>
+        <form id="hero-admin-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="edit-hero-badge" type="text" placeholder="Top Status Badge" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="edit-hero-location" type="text" placeholder="Location (e.g., Gomti Nagar, Lucknow (UP))" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          </div>
+          <input id="edit-hero-title" type="text" placeholder="Main Hero Headline" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          <textarea id="edit-hero-bio" rows="2" placeholder="Your short bio / introduction..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="edit-hero-demo" type="text" placeholder="Demo Badge (e.g., Free 1st Demo Class)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="edit-hero-sub" type="text" placeholder="Subtitle under your name" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+            Save Hero Content
+          </button>
+        </form>
+      </div>
+
+      <!-- 5. Edit Availability Slots & Methodology -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-emerald-300 mb-3">🕒 Manage Evening Tuition Slots</h3>
+          <form id="slot-admin-form" class="space-y-3">
+            <input id="slot-time" type="text" required placeholder="Slot Time (e.g., Slot 4 • 7:00 PM – 8:00 PM)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="slot-desc" type="text" required placeholder="Days / Mode (e.g., Mon–Sat • Online)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              <select id="slot-status" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="Available">Available</option>
+                <option value="1 Seat Left">1 Seat Left</option>
+                <option value="Booked">Booked</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+              + Add Tuition Slot
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-sky-300 mb-3">🎯 Edit "Why Choose Me" Points</h3>
+          <form id="method-admin-form" class="space-y-3">
+            <input id="method-title" type="text" required placeholder="Point Title (e.g., Doubt-Solving Support)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            <textarea id="method-desc" rows="2" required placeholder="Short explanation..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+              + Add Methodology Point
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-sky-900 text-white">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div id="hero-badge-display" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-amber-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="hero-badge-text">Open for Tuition Offers • Gomti Nagar, Lucknow &amp; Online</span>
+          </div>
+          <h1 id="hero-title-display" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+            Concept-First Maths, Science &amp; Coding Tuitions.
+          </h1>
+          <p id="hero-bio-display" class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+            Hi, I’m <strong>Ayush Chaudhary</strong> (B.Tech in Computer Science). I help school students (Classes 6–12) and competitive exam aspirants build rock-solid fundamentals in <strong>Mathematics, Computer Science, and Quantitative Aptitude</strong>—through clear logic, patient mentoring, and zero rote memorization.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#offer" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg transition">
+              Send a Tuition Offer →
+            </a>
+            <a href="#subjects" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+              Explore Subjects &amp; Slots
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Highlights Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-4 shadow-xl">
+            <div class="flex flex-col sm:flex-row items-center gap-4 pb-4 border-b border-white/15">
+              <img
+                id="hero-profile-img"
+                src="ayush-photo.png"
+                onerror="this.onerror=null;this.src='https://placehold.co/360x420/0f2942/fbbf24?text=Ayush';"
+                alt="Ayush Chaudhary — Tuition Mentor"
+                class="w-36 h-44 sm:w-40 sm:h-48 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-xl shrink-0"
+              />
+              <div class="text-center sm:text-left">
+                <h2 class="text-lg font-extrabold text-white">Ayush Chaudhary</h2>
+                <p id="hero-sub-display" class="text-xs text-amber-300 font-semibold">B.Tech (CS) • Educator</p>
+                <p class="text-[11px] text-slate-200 mt-1.5">Save your uploaded photo as <code class="bg-white/10 px-1 rounded">ayush-photo.png</code> in this folder to display it here.</p>
+              </div>
+            </div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300">At a Glance</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white/10 rounded-xl p-3.5">
+                <div class="text-2xl font-extrabold">4–7 PM</div>
+                <div class="text-xs text-slate-200 mt-0.5">Mon–Sat Evening Slots</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5">
+                <div class="text-2xl font-extrabold">6–12</div>
+                <div class="text-xs text-slate-200 mt-0.5">CBSE / ICSE / UP Board</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5">
+                <div class="text-2xl font-extrabold">1-on-1</div>
+                <div class="text-xs text-slate-200 mt-0.5">Home &amp; Small Batches</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3.5">
+                <div class="text-2xl font-extrabold">Online</div>
+                <div class="text-xs text-slate-200 mt-0.5">Zoom / Google Meet</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-200 border-t border-white/15 pt-3 flex items-center justify-between">
+              <span id="hero-location-display">📍 Gomti Nagar, Lucknow (UP)</span>
+              <span id="hero-demo-display" class="font-semibold text-emerald-300">Free 1st Demo Class</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published Rate Cards Section -->
+  <section id="rates" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Transparent Pricing</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1">Tuition Rate Cards</h2>
+      <p class="text-sm text-slate-600 mt-2">
+        Simple monthly fee structure across classes and subjects. Custom small-batch rates available on request.
+      </p>
+    </div>
+    <div id="public-rate-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Availability & Teaching Style -->
+  <section id="schedule" class="bg-white border-y border-slate-200 py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <!-- Availability Slots -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Weekly Schedule</span>
+        <h2 class="text-2xl font-extrabold text-brand-900 mt-1">Available Evening Tuition Slots</h2>
+        <p class="text-sm text-slate-600 mt-2 mb-5">
+          All regular classes run during the dedicated evening block (Monday to Saturday) so students get consistent, distraction-free attention.
+        </p>
+
+        <div id="public-slots-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Teaching Approach -->
+      <div id="approach">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Methodology</span>
+        <h2 class="text-2xl font-extrabold text-brand-900 mt-1">Why Parents &amp; Students Choose Me</h2>
+        <div id="public-method-list" class="mt-5 space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit Tuition Offer Form -->
+  <section id="offer" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-brand-900 text-white px-6 sm:px-8 py-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Direct Inquiry</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Send a Tuition Offer</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Parents, students, or coaching institutes can fill in the details below to propose a home or online tuition offer.
+        </p>
+      </div>
+
+      <form id="offer-form" class="p-6 sm:p-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="parentName" class="block text-xs font-bold text-slate-700 mb-1.5">Your Name (Parent / Student) *</label>
+            <input id="parentName" type="text" required placeholder="e.g., Rajesh Verma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-bold text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+            <input id="phone" type="tel" required placeholder="e.g., +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="studentClass" class="block text-xs font-bold text-slate-700 mb-1.5">Class / Exam Level *</label>
+            <select id="studentClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-700">
+              <option>Class 6 – 8</option>
+              <option>Class 9 – 10</option>
+              <option>Class 11 – 12</option>
+              <option>Competitive (Quant/Reasoning)</option>
+              <option>Coding / CS Beginners</option>
+            </select>
+          </div>
+          <div>
+            <label for="mode" class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Mode *</label>
+            <select id="mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-700">
+              <option>Home Tuition (Lucknow)</option>
+              <option>Online (Zoom / Meet)</option>
+              <option>Small Group Batch</option>
+            </select>
+          </div>
+          <div>
+            <label for="slot" class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Slot</label>
+            <select id="slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-700">
+              <option>4:00 PM – 5:00 PM</option>
+              <option>5:00 PM – 6:00 PM</option>
+              <option>6:00 PM – 7:00 PM</option>
+              <option>Flexible / Discuss</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="subject" class="block text-xs font-bold text-slate-700 mb-1.5">Subject(s) Needed *</label>
+            <input id="subject" type="text" required placeholder="e.g., Maths &amp; Science (CBSE)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+          <div>
+            <label for="budget" class="block text-xs font-bold text-slate-700 mb-1.5">Proposed Monthly Fee (Optional)</label>
+            <input id="budget" type="text" placeholder="e.g., ₹4,000 / month" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-xs font-bold text-slate-700 mb-1.5">Location &amp; Additional Notes</label>
+          <textarea id="message" rows="3" placeholder="Mention your locality (e.g., Vibhuti Khand, Gomti Nagar), board, or specific goals..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition">
+            Submit Tuition Offer
+          </button>
+          <a id="whatsapp-direct" href="https://wa.me/919999999999?text=Hi%20Ayush%2C%20I%20would%20like%20to%20discuss%20a%20tuition%20offer." target="_blank" rel="noopener" class="text-xs font-semibold text-emerald-700 hover:underline">
+            Or message directly on WhatsApp →
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Student & Parent Star Ratings Section -->
+  <section id="ratings" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-brand-900 to-brand-800 text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Feedback &amp; Reviews</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Student &amp; Parent Ratings</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Share your experience to help other students and parents choose the right mentor.</p>
+        </div>
+        <div class="bg-white/10 border border-white/20 rounded-2xl px-5 py-3 text-center shrink-0">
+          <div id="avg-rating-score" class="text-2xl sm:text-3xl font-extrabold text-amber-300 leading-none">5.0</div>
+          <div id="avg-rating-stars" class="text-amber-400 text-sm tracking-wide mt-1">★★★★★</div>
+          <div id="avg-rating-count" class="text-[11px] text-slate-200 mt-0.5">0 reviews</div>
+        </div>
+      </div>
+
+      <form id="rating-form" class="p-6 sm:p-8 space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-2">Tap to Rate Your Experience *</label>
+          <div id="star-picker" class="flex items-center gap-1.5" role="radiogroup" aria-label="Star rating">
+            <button type="button" data-value="1" class="star-btn text-3xl text-slate-300 hover:scale-110 transition cursor-pointer" aria-label="1 star">★</button>
+            <button type="button" data-value="2" class="star-btn text-3xl text-slate-300 hover:scale-110 transition cursor-pointer" aria-label="2 stars">★</button>
+            <button type="button" data-value="3" class="star-btn text-3xl text-slate-300 hover:scale-110 transition cursor-pointer" aria-label="3 stars">★</button>
+            <button type="button" data-value="4" class="star-btn text-3xl text-slate-300 hover:scale-110 transition cursor-pointer" aria-label="4 stars">★</button>
+            <button type="button" data-value="5" class="star-btn text-3xl text-slate-300 hover:scale-110 transition cursor-pointer" aria-label="5 stars">★</button>
+            <span id="star-label" class="ml-2 text-xs font-semibold text-slate-500">Select a rating</span>
+          </div>
+          <input type="hidden" id="selected-rating" value="0" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reviewerName" class="block text-xs font-bold text-slate-700 mb-1.5">Your Name *</label>
+            <input id="reviewerName" type="text" required placeholder="e.g., Ananya Singh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+          <div>
+            <label for="reviewerRole" class="block text-xs font-bold text-slate-700 mb-1.5">Class / Role</label>
+            <input id="reviewerRole" type="text" placeholder="e.g., Class 10 Maths Student" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100" />
+          </div>
+        </div>
+
+        <div>
+          <label for="reviewComment" class="block text-xs font-bold text-slate-700 mb-1.5">Short Review (Optional)</label>
+          <textarea id="reviewComment" rows="3" placeholder="How did the classes help you understand concepts better?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-700 focus:ring-2 focus:ring-sky-100"></textarea>
+        </div>
+
+        <button type="submit" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition">
+          Submit Rating
+        </button>
+      </form>
+
+      <div id="reviews-list-wrap" class="border-t border-slate-200 bg-slate-50 px-6 sm:px-8 py-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Recent Student Reviews</h3>
+          <button id="clear-reviews-btn" onclick="clearReviews()" class="hidden text-xs font-semibold text-rose-600 hover:underline">Clear All (Admin)</button>
+        </div>
+        <div id="reviews-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media Section -->
+  <section id="socials" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center">
+      <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Connect With Me</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-brand-900 mt-1">Social Media &amp; Quick Contact</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-6">Follow for free study tips, concept updates, or reach out directly for demo bookings.</p>
+      <div id="public-social-links" class="flex flex-wrap items-center justify-center gap-3"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
+    <div class="max-w-6xl mx-auto px-4 space-y-1">
+      <p class="text-slate-200 font-semibold">Ayush Chaudhary • Home &amp; Online Tuition Mentor</p>
+      <p>Gomti Nagar, Lucknow, Uttar Pradesh • Manage rate cards, social links, offers &amp; reviews from the Admin Panel.</p>
+    </div>
+  </footer>
+
+  <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyYc8Yct7vn3FVzSkorBxrf2ZWFxo0ZmOcpXxgPE0Df7FdQkhQYVKgSWqRFXTxnR7eJ/exec';
+
+    // Storage Keys
+    const OFFERS_KEY = 'ayush_tuition_offers_v1';
+    const RATES_KEY = 'ayush_tuition_rates_v1';
+    const SOCIALS_KEY = 'ayush_tuition_socials_v1';
+    const REVIEWS_KEY = 'ayush_tuition_reviews_v1';
+    const HERO_KEY = 'ayush_tuition_hero_v1';
+    const SLOTS_KEY = 'ayush_tuition_slots_v1';
+    const METHOD_KEY = 'ayush_tuition_method_v1';
+    const SHEET_URL_KEY = 'ayush_tuition_sheet_url_v1';
+    // Admin Credentials (Front-end convenience gate)
+    const ADMIN_USER = 'Ayush@mission27';
+    const ADMIN_PASS = '742106';
+    let isAdmin = false;
+
+    const DEFAULT_HERO = {
+      badge: 'Open for Tuition Offers • Gomti Nagar, Lucknow & Online',
+      title: 'Concept-First Maths, Science & Coding Tuitions.',
+      bio: 'Hi, I’m Ayush Chaudhary (B.Tech in Computer Science). I help school students (Classes 6–12) and competitive exam aspirants build rock-solid fundamentals in Mathematics, Computer Science, and Quantitative Aptitude—through clear logic, patient mentoring, and zero rote memorization.',
+      sub: 'B.Tech (CS) • Educator',
+      location: '📍 Gomti Nagar, Lucknow (UP)',
+      demo: 'Free 1st Demo Class'
+    };
+
+    const DEFAULT_SLOTS = [
+      { id: 's1', time: 'Slot 1 • 4:00 PM – 5:00 PM', desc: 'Monday to Saturday • Home or Online', status: 'Available' },
+      { id: 's2', time: 'Slot 2 • 5:00 PM – 6:00 PM', desc: 'Monday to Saturday • Home or Online', status: 'Available' },
+      { id: 's3', time: 'Slot 3 • 6:00 PM – 7:00 PM', desc: 'Monday to Saturday • Home or Online', status: '1 Seat Left' }
+    ];
+
+    const DEFAULT_METHODS = [
+      { id: 'm1', title: 'Foundation First, Shortcuts Later', desc: 'Every chapter starts from scratch with plain-English intuition and real-life examples before moving to exam-level problems.' },
+      { id: 'm2', title: 'Weekly Mini-Tests & Parent Updates', desc: 'Short Saturday quizzes track accuracy and weak areas, with transparent progress updates shared directly with parents.' },
+      { id: 'm3', title: 'Free 1-Hour Demo Session', desc: 'Experience my teaching style first with zero commitment—then decide on the monthly schedule and fee structure.' }
+    ];
+
+    const DEFAULT_RATES = [
+      { id: 'rc1', studentClass: 'Class 6 – 8', fee: '₹2,500 / month', subjects: 'Maths & Science Foundation', mode: '5 Days/Week • Home or Online' },
+      { id: 'rc2', studentClass: 'Class 9 – 10', fee: '₹3,500 / month', subjects: 'Maths, Science & Computer/Python', mode: '5 Days/Week • Board Focus' },
+      { id: 'rc3', studentClass: 'Class 11 – 12 / Quant', fee: '₹4,500 / month', subjects: 'Maths, CS & Quantitative Aptitude', mode: '1-on-1 or Small Batch' }
+    ];
+
+    const DEFAULT_SOCIALS = {
+      whatsapp: '919999999999',
+      instagram: 'https://instagram.com/',
+      youtube: 'https://youtube.com/',
+      linkedin: 'https://linkedin.com/',
+      telegram: 'https://t.me/',
+      photo: 'ayush-photo.png'
+    };
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__offerToast);
+      window.__offerToast = setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    // ==========================================
+    // Role Popup & Admin Login Logic
+    // ==========================================
+    function openRoleModal() {
+      document.getElementById('role-modal').classList.remove('hidden');
+      document.getElementById('role-step-select').classList.remove('hidden');
+      document.getElementById('admin-login-form').classList.add('hidden');
+      document.getElementById('admin-login-error').classList.add('hidden');
+    }
+
+    function closeRoleModal() {
+      document.getElementById('role-modal').classList.add('hidden');
+    }
+
+    function enterAsUser() {
+      isAdmin = false;
+      applyAdminUI();
+      closeRoleModal();
+    }
+
+    function showAdminLogin() {
+      document.getElementById('role-step-select').classList.add('hidden');
+      document.getElementById('admin-login-form').classList.remove('hidden');
+      document.getElementById('admin-login-error').classList.add('hidden');
+    }
+
+    function backToRoleSelect() {
+      document.getElementById('admin-login-form').classList.add('hidden');
+      document.getElementById('role-step-select').classList.remove('hidden');
+    }
+
+    function applyAdminUI() {
+      document.getElementById('admin-panel').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-mode-badge').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-switch-btn').classList.toggle('hidden', isAdmin);
+      renderAdminOffers();
+      renderHeroContent();
+      renderSlots();
+      renderMethods();
+      renderRateCards();
+      renderReviews();
+      renderSocials();
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      applyAdminUI();
+      showToast('Logged Out', 'You are now viewing the website as a normal user.');
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('admin-username').value.trim();
+      const p = document.getElementById('admin-password').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdmin = true;
+        this.reset();
+        closeRoleModal();
+        applyAdminUI();
+        showToast('Welcome, Ayush!', 'Admin Panel unlocked. You can now manage offers, rates, socials, and reviews.');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    });
+
+    // ==========================================
+    // Parent Tuition Offers (Local + Google Sheet)
+    // ==========================================
+    function getOffers() {
+      try { return JSON.parse(localStorage.getItem(OFFERS_KEY) || '[]'); } catch (e) { return []; }
+    }
+
+    function getSheetUrl() {
+      try {
+        const saved = (localStorage.getItem(SHEET_URL_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (e) {}
+      return (GOOGLE_SHEET_URL || '').trim();
+    }
+
+    function deleteOffer(id) {
+      if (!isAdmin) return;
+      const updated = getOffers().filter(o => o.id !== id);
+      localStorage.setItem(OFFERS_KEY, JSON.stringify(updated));
+      renderAdminOffers();
+      showToast('Offer Deleted', 'Tuition offer removed from your Admin inbox.');
+    }
+
+    function renderAdminOffers() {
+      const offers = getOffers();
+      const list = document.getElementById('admin-offers-list');
+      const count = document.getElementById('admin-offers-count');
+      count.textContent = `${offers.length} ${offers.length === 1 ? 'Offer' : 'Offers'}`;
+
+      if (!offers.length) {
+        list.innerHTML = '<p class="text-xs text-slate-400 italic">No parent tuition offers received on this device yet.</p>';
+        return;
+      }
+
+      list.innerHTML = offers.map(o => `
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 text-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-white text-sm">${o.parentName} <span class="text-amber-400 font-semibold">• ${o.phone}</span></div>
+            <div class="text-slate-300">${o.studentClass} • ${o.mode} • ${o.slot}</div>
+            <div class="text-slate-300"><strong>Subject:</strong> ${o.subject} ${o.budget ? `| <strong>Proposed Fee:</strong> ${o.budget}` : ''}</div>
+            ${o.message ? `<div class="text-slate-400">"${o.message}"</div>` : ''}
+            <div class="text-[11px] text-slate-500">${o.date}</div>
+          </div>
+          <button onclick="deleteOffer('${o.id}')" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 font-semibold shrink-0 transition">
+            Delete
+          </button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('offer-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      const offer = {
+        id: 'off_' + Date.now(),
+        parentName: document.getElementById('parentName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        studentClass: document.getElementById('studentClass').value,
+        mode: document.getElementById('mode').value,
+        slot: document.getElementById('slot').value,
+        subject: document.getElementById('subject').value.trim(),
+        budget: document.getElementById('budget').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        date: new Date().toLocaleString('en-IN')
+      };
+
+      // Save locally so it appears immediately in Admin Panel
+      const allOffers = getOffers();
+      allOffers.unshift(offer);
+      localStorage.setItem(OFFERS_KEY, JSON.stringify(allOffers));
+      if (isAdmin) renderAdminOffers();
+
+      try {
+        const activeSheetUrl = getSheetUrl();
+        if (activeSheetUrl && !activeSheetUrl.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+          await fetch(activeSheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(offer)
+          });
+          this.reset();
+          showToast('Tuition Offer Sent!', `Thanks ${offer.parentName}. Saved to Google Sheet & email alert triggered.`);
+        } else {
+          this.reset();
+          showToast('Saved Locally Only', 'Paste your Google Apps Script Web App URL in Admin Panel → Socials & Sheet URL to sync.');
+        }
+      } catch (err) {
+        this.reset();
+        showToast('Saved Locally', 'Could not reach Google Sheet; check your Web App deployment access.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    // ==========================================
+    // Rate Cards Management (Admin Creates/Deletes)
+    // ==========================================
+    function getRates() {
+      try {
+        const stored = localStorage.getItem(RATES_KEY);
+        return stored ? JSON.parse(stored) : DEFAULT_RATES;
+      } catch (e) {
+        return DEFAULT_RATES;
+      }
+    }
+
+    function deleteRateCard(id) {
+      if (!isAdmin) return;
+      const updated = getRates().filter(r => r.id !== id);
+      localStorage.setItem(RATES_KEY, JSON.stringify(updated));
+      renderRateCards();
+      showToast('Rate Card Removed', 'The rate card has been deleted from the website.');
+    }
+
+    function renderRateCards() {
+      const rates = getRates();
+      const grid = document.getElementById('public-rate-cards');
+      if (!rates.length) {
+        grid.innerHTML = '<p class="text-sm text-slate-500 col-span-full text-center italic">Rate cards will be published shortly.</p>';
+        return;
+      }
+      grid.innerHTML = rates.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-emerald-400 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-brand-900 text-amber-300 text-xs font-bold">${r.studentClass}</span>
+              ${isAdmin ? `<button onclick="deleteRateCard('${r.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+            </div>
+            <div class="text-2xl font-extrabold text-brand-900 mt-4">${r.fee}</div>
+            <p class="text-sm font-semibold text-emerald-700 mt-1">${r.subjects}</p>
+            <p class="text-xs text-slate-500 mt-2">${r.mode || 'Home & Online Available'}</p>
+          </div>
+          <a href="#offer" class="mt-5 block text-center py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+            Book This Plan →
+          </a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('rate-card-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const newCard = {
+        id: 'rc_' + Date.now(),
+        studentClass: document.getElementById('rc-class').value.trim(),
+        fee: document.getElementById('rc-fee').value.trim(),
+        subjects: document.getElementById('rc-subjects').value.trim(),
+        mode: document.getElementById('rc-mode').value.trim() || '5 Days/Week • Home or Online'
+      };
+      const rates = getRates();
+      rates.push(newCard);
+      localStorage.setItem(RATES_KEY, JSON.stringify(rates));
+      this.reset();
+      renderRateCards();
+      showToast('Published!', `${newCard.studentClass} rate card is now live on the website.`);
+    });
+
+    // ==========================================
+    // Social Media & Profile Photo Management
+    // ==========================================
+    function getSocials() {
+      try {
+        const stored = localStorage.getItem(SOCIALS_KEY);
+        return stored ? { ...DEFAULT_SOCIALS, ...JSON.parse(stored) } : DEFAULT_SOCIALS;
+      } catch (e) {
+        return DEFAULT_SOCIALS;
+      }
+    }
+
+    function renderSocials() {
+      const s = getSocials();
+      // Sync Hero profile photo
+      const img = document.getElementById('hero-profile-img');
+      if (img && s.photo) img.src = s.photo;
+
+      // Sync direct WhatsApp link in offer form
+      const waDirect = document.getElementById('whatsapp-direct');
+      if (waDirect && s.whatsapp) {
+        waDirect.href = `https://wa.me/${s.whatsapp.replace(/\D/g, '')}?text=Hi%20Ayush%2C%20I%20would%20like%20to%20discuss%20a%20tuition%20offer.`;
+      }
+
+      // Fill admin inputs
+      document.getElementById('soc-whatsapp').value = s.whatsapp || '';
+      document.getElementById('soc-instagram').value = s.instagram || '';
+      document.getElementById('soc-youtube').value = s.youtube || '';
+      document.getElementById('soc-linkedin').value = s.linkedin || '';
+      document.getElementById('soc-telegram').value = s.telegram || '';
+      document.getElementById('soc-photo').value = s.photo || 'ayush-photo.png';
+      document.getElementById('soc-sheet-url').value = getSheetUrl();
+
+      // Render public pills
+      const container = document.getElementById('public-social-links');
+      const items = [
+        { label: 'WhatsApp', url: s.whatsapp ? `https://wa.me/${s.whatsapp.replace(/\D/g, '')}` : '', cls: 'bg-emerald-600 hover:bg-emerald-500 text-white' },
+        { label: 'Instagram', url: s.instagram, cls: 'bg-pink-600 hover:bg-pink-500 text-white' },
+        { label: 'YouTube', url: s.youtube, cls: 'bg-red-600 hover:bg-red-500 text-white' },
+        { label: 'LinkedIn', url: s.linkedin, cls: 'bg-sky-700 hover:bg-sky-600 text-white' },
+        { label: 'Telegram', url: s.telegram, cls: 'bg-sky-500 hover:bg-sky-400 text-white' }
+      ].filter(i => i.url);
+
+      container.innerHTML = items.map(i => `
+        <a href="${i.url}" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition ${i.cls}">
+          ${i.label} ↗
+        </a>
+      `).join('');
+    }
+
+    document.getElementById('social-admin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const updated = {
+        whatsapp: document.getElementById('soc-whatsapp').value.trim(),
+        instagram: document.getElementById('soc-instagram').value.trim(),
+        youtube: document.getElementById('soc-youtube').value.trim(),
+        linkedin: document.getElementById('soc-linkedin').value.trim(),
+        telegram: document.getElementById('soc-telegram').value.trim(),
+        photo: document.getElementById('soc-photo').value.trim() || 'ayush-photo.png'
+      };
+      const sheetUrl = document.getElementById('soc-sheet-url').value.trim();
+      localStorage.setItem(SOCIALS_KEY, JSON.stringify(updated));
+      if (sheetUrl) {
+        localStorage.setItem(SHEET_URL_KEY, sheetUrl);
+      } else {
+        localStorage.removeItem(SHEET_URL_KEY);
+      }
+      renderSocials();
+      showToast('Updated!', 'Social links, profile photo, and Google Sheet URL saved.');
+    });
+
+    // ==========================================
+    // Hero Content Management (Admin Only)
+    // ==========================================
+    function getHero() {
+      try {
+        const stored = localStorage.getItem(HERO_KEY);
+        return stored ? { ...DEFAULT_HERO, ...JSON.parse(stored) } : DEFAULT_HERO;
+      } catch (e) {
+        return DEFAULT_HERO;
+      }
+    }
+
+    function renderHeroContent() {
+      const h = getHero();
+      document.getElementById('hero-badge-text').textContent = h.badge;
+      document.getElementById('hero-title-display').textContent = h.title;
+      document.getElementById('hero-bio-display').textContent = h.bio;
+      document.getElementById('hero-sub-display').textContent = h.sub;
+      document.getElementById('hero-location-display').textContent = h.location;
+      document.getElementById('hero-demo-display').textContent = h.demo;
+
+      // Sync Admin Form Inputs
+      document.getElementById('edit-hero-badge').value = h.badge;
+      document.getElementById('edit-hero-title').value = h.title;
+      document.getElementById('edit-hero-bio').value = h.bio;
+      document.getElementById('edit-hero-sub').value = h.sub;
+      document.getElementById('edit-hero-location').value = h.location;
+      document.getElementById('edit-hero-demo').value = h.demo;
+    }
+
+    document.getElementById('hero-admin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const updated = {
+        badge: document.getElementById('edit-hero-badge').value.trim() || DEFAULT_HERO.badge,
+        title: document.getElementById('edit-hero-title').value.trim() || DEFAULT_HERO.title,
+        bio: document.getElementById('edit-hero-bio').value.trim() || DEFAULT_HERO.bio,
+        sub: document.getElementById('edit-hero-sub').value.trim() || DEFAULT_HERO.sub,
+        location: document.getElementById('edit-hero-location').value.trim() || DEFAULT_HERO.location,
+        demo: document.getElementById('edit-hero-demo').value.trim() || DEFAULT_HERO.demo
+      };
+      localStorage.setItem(HERO_KEY, JSON.stringify(updated));
+      renderHeroContent();
+      showToast('Hero Updated!', 'Your headline, bio, and location are now live.');
+    });
+
+    // ==========================================
+    // Evening Tuition Slots Management (Admin Only)
+    // ==========================================
+    function getSlots() {
+      try {
+        const stored = localStorage.getItem(SLOTS_KEY);
+        return stored ? JSON.parse(stored) : DEFAULT_SLOTS;
+      } catch (e) {
+        return DEFAULT_SLOTS;
+      }
+    }
+
+    function deleteSlot(id) {
+      if (!isAdmin) return;
+      const updated = getSlots().filter(s => s.id !== id);
+      localStorage.setItem(SLOTS_KEY, JSON.stringify(updated));
+      renderSlots();
+      showToast('Slot Removed', 'Tuition slot deleted from Availability.');
+    }
+
+    function renderSlots() {
+      const slots = getSlots();
+      const container = document.getElementById('public-slots-list');
+      if (!slots.length) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic">No slots listed yet.</p>';
+        return;
+      }
+      container.innerHTML = slots.map(s => {
+        const badgeCls = s.status === 'Available'
+          ? 'bg-emerald-100 text-emerald-700'
+          : s.status === '1 Seat Left'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-rose-100 text-rose-700';
+        return `
+          <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200 gap-2">
+            <div>
+              <div class="font-bold text-sm text-brand-900">${s.time}</div>
+              <div class="text-xs text-slate-500">${s.desc}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls}">${s.status}</span>
+              ${isAdmin ? `<button onclick="deleteSlot('${s.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('slot-admin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const slots = getSlots();
+      slots.push({
+        id: 'sl_' + Date.now(),
+        time: document.getElementById('slot-time').value.trim(),
+        desc: document.getElementById('slot-desc').value.trim(),
+        status: document.getElementById('slot-status').value
+      });
+      localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+      this.reset();
+      renderSlots();
+      showToast('Slot Added!', 'Your evening availability has been updated.');
+    });
+
+    // ==========================================
+    // Methodology Points Management (Admin Only)
+    // ==========================================
+    function getMethods() {
+      try {
+        const stored = localStorage.getItem(METHOD_KEY);
+        return stored ? JSON.parse(stored) : DEFAULT_METHODS;
+      } catch (e) {
+        return DEFAULT_METHODS;
+      }
+    }
+
+    function deleteMethod(id) {
+      if (!isAdmin) return;
+      const updated = getMethods().filter(m => m.id !== id);
+      localStorage.setItem(METHOD_KEY, JSON.stringify(updated));
+      renderMethods();
+      showToast('Point Removed', 'Methodology point deleted.');
+    }
+
+    function renderMethods() {
+      const methods = getMethods();
+      const container = document.getElementById('public-method-list');
+      if (!methods.length) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic">No points added yet.</p>';
+        return;
+      }
+      container.innerHTML = methods.map((m, idx) => `
+        <div class="flex gap-3.5 items-start">
+          <div class="w-8 h-8 rounded-lg bg-brand-900 text-amber-400 font-bold flex items-center justify-center shrink-0 text-sm">${idx + 1}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-brand-900">${m.title}</h3>
+              ${isAdmin ? `<button onclick="deleteMethod('${m.id}')" class="text-xs font-bold text-rose-600 hover:underline">Delete</button>` : ''}
+            </div>
+            <p class="text-sm text-slate-600 mt-0.5">${m.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('method-admin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const methods = getMethods();
+      methods.push({
+        id: 'mt_' + Date.now(),
+        title: document.getElementById('method-title').value.trim(),
+        desc: document.getElementById('method-desc').value.trim()
+      });
+      localStorage.setItem(METHOD_KEY, JSON.stringify(methods));
+      this.reset();
+      renderMethods();
+      showToast('Point Added!', 'Your "Why Choose Me" section is now updated.');
+    });
+
+    // ==========================================
+    // Student & Parent Star Ratings Logic (Admin-Only Deletion)
+    // ==========================================
+    const STAR_LABELS = { 1: 'Needs Improvement', 2: 'Fair', 3: 'Good', 4: 'Very Good', 5: 'Excellent!' };
+    let currentRating = 0;
+
+    function getReviews() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function deleteReview(index) {
+      if (!isAdmin) return;
+      const reviews = getReviews();
+      reviews.splice(index, 1);
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+      renderReviews();
+      showToast('Review Deleted', 'Selected rating was removed by Admin.');
+    }
+
+    function paintStars(val) {
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const v = Number(btn.dataset.value);
+        btn.classList.toggle('text-amber-400', v <= val);
+        btn.classList.toggle('text-slate-300', v > val);
+      });
+      document.getElementById('star-label').textContent = val ? `${val}/5 — ${STAR_LABELS[val]}` : 'Select a rating';
+    }
+
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRating = Number(btn.dataset.value);
+        document.getElementById('selected-rating').value = String(currentRating);
+        paintStars(currentRating);
+      });
+      btn.addEventListener('mouseenter', () => paintStars(Number(btn.dataset.value)));
+      btn.addEventListener('mouseleave', () => paintStars(currentRating));
+    });
+
+    function renderReviews() {
+      const reviews = getReviews();
+      const list = document.getElementById('reviews-list');
+      const clearBtn = document.getElementById('clear-reviews-btn');
+      const avgScore = document.getElementById('avg-rating-score');
+      const avgStars = document.getElementById('avg-rating-stars');
+      const avgCount = document.getElementById('avg-rating-count');
+
+      if (!reviews.length) {
+        avgScore.textContent = '—';
+        avgStars.textContent = '☆☆☆☆☆';
+        avgCount.textContent = 'No reviews yet';
+        clearBtn.classList.add('hidden');
+        list.innerHTML = '<p class="text-xs text-slate-500 italic">Be the first student or parent to leave a rating!</p>';
+        return;
+      }
+
+      const avg = reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length;
+      const rounded = Math.round(avg);
+      avgScore.textContent = avg.toFixed(1);
+      avgStars.textContent = '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+      avgCount.textContent = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`;
+      clearBtn.classList.toggle('hidden', !isAdmin);
+
+      list.innerHTML = reviews.map((r, idx) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-brand-900">${r.name}</span>
+              ${r.role ? `<span class="text-slate-500"> • ${r.role}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-amber-500 font-bold tracking-wide">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+              ${isAdmin ? `<button onclick="deleteReview(${idx})" class="text-[11px] font-bold text-rose-600 hover:underline">Remove</button>` : ''}
+            </div>
+          </div>
+          ${r.comment ? `<p class="text-slate-600 mt-1.5 leading-relaxed">"${r.comment}"</p>` : ''}
+          <div class="text-[11px] text-slate-400 mt-1.5">${r.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearReviews() {
+      if (!isAdmin) return;
+      localStorage.removeItem(REVIEWS_KEY);
+      renderReviews();
+      showToast('Cleared', 'All locally saved reviews have been removed.');
+    }
+
+    document.getElementById('rating-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!currentRating) {
+        showToast('Select a Star Rating', 'Please tap 1 to 5 stars before submitting your review.');
+        return;
+      }
+      const review = {
+        name: document.getElementById('reviewerName').value.trim(),
+        role: document.getElementById('reviewerRole').value.trim(),
+        comment: document.getElementById('reviewComment').value.trim(),
+        rating: currentRating,
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+      const reviews = getReviews();
+      reviews.unshift(review);
+      localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+      currentRating = 0;
+      document.getElementById('selected-rating').value = '0';
+      paintStars(0);
+      this.reset();
+      renderReviews();
+      showToast('Thank You!', `Your ${review.rating}-star rating has been added.`);
+    });
+
+    // Initial render
+    renderHeroContent();
+    renderSlots();
+    renderMethods();
+    renderRateCards();
+    renderSocials();
+    renderReviews();
+  </script>
+</body>
+</html>
